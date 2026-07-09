@@ -1,0 +1,19 @@
+# Netlify config for Sesel Market
+# Static site — no build step needed.
+
+[build]
+  publish = "."
+
+# Serve the marketplace at the root URL (no need to rename the file)
+[[redirects]]
+  from = "/"
+  to = "/sesel-market.html"
+  status = 200
+
+# Basic security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
